@@ -16,4 +16,10 @@
     force = true;
     source = config.lib.file.mkOutOfStoreSymlink "/etc/nix-darwin/home/hop-bookmarks.json";
   };
+
+  # Bookmark icons: hop-icons/<keyword>.png, falls back to a globe.
+  home.file.".config/hop/icons" = {
+    force = true;
+    source = config.lib.file.mkOutOfStoreSymlink "/etc/nix-darwin/home/hop-icons";
+  };
 }
