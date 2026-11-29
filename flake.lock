@@ -146,11 +146,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795965329,
-        "narHash": "sha256-uoqmhOVfRDQ2iC6t4SIex48HSvtl4Mtwz/1WcWzmddo=",
+        "lastModified": 1795965657,
+        "narHash": "sha256-TPGPsXoiwXXYiH3cj8aM32jnPff2o5bb327Rcht1FfE=",
         "owner": "jp-roisin",
         "repo": "hop",
-        "rev": "2c7711745e80e77efcfd31e88ac1befc4b486403",
+        "rev": "cb409442c0776a1ac123d62cea2c27e86c71740a",
         "type": "github"
       },
       "original": {
