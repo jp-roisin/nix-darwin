@@ -8,6 +8,11 @@ true-color = true
 
 auto-format = true
 
+end-of-line-diagnostics = "hint"
+
+[editor.inline-diagnostics]
+cursor-line = "hint"
+
 [editor.cursor-shape]
 insert = "bar"
 normal = "block"
