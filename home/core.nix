@@ -67,7 +67,7 @@
   ];
 
   programs = {
-    # Sets JAVA_HOME so gradle/kotlin use nix's JDK over the system Temurin 17
+    # Sets JAVA_HOME so gradle/kotlin use nix's JDK
     java.enable = true;
 
     alacritty = {

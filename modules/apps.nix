@@ -112,13 +112,11 @@
       "zed"
       "onlyoffice"
       "genymotion"
+      "claude"
+      "herdr-app"
 
       # "microsoft-teams"
       # "raspberry-pi-imager"
-      # "spotify"
-      # "gimp"
-      # "protonvpn"
-      # "inkscape"
 
       # Requiring: scripts/brew_no_quarantine.sh
       "chromium"
