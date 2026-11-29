@@ -96,7 +96,6 @@
     casks = [
       "waterfox"
       "alacritty"
-      "alfred"
       "logseq"
       "bruno"
       "signal"
