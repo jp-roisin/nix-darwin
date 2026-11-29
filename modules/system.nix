@@ -1,6 +1,7 @@
 {
   pkgs,
   username,
+  hop,
   ...
 }: {
   system = {
@@ -225,6 +226,17 @@
         RunAtLoad = true;
         StandardOutPath = "/tmp/docker-desktop.log";
         StandardErrorPath = "/tmp/docker-desktop.err.log";
+      };
+    };
+
+    # hop launcher (⌘Space), from the `hop` flake input
+    hop = {
+      serviceConfig = {
+        ProgramArguments = [ "${hop.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/hop" ];
+        RunAtLoad = true;
+        KeepAlive = true;
+        StandardOutPath = "/tmp/hop.log";
+        StandardErrorPath = "/tmp/hop.err.log";
       };
     };
 

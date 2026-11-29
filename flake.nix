@@ -31,6 +31,12 @@
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
+    # hop — ⌘Space launcher (bookmarks, system commands, file search)
+    hop = {
+      url = "github:jp-roisin/hop";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+
     # pi — coding agent (no official flake; community-maintained)
     pi = {
       url = "github:lukasl-dev/pi.nix";

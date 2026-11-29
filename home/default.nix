@@ -12,6 +12,7 @@
     ./git.nix
     ./borders.nix
     ./sketchybar.nix
+    ./hop.nix
   ];
 
   home.file.".config/aerospace/aerospace.toml" = {
