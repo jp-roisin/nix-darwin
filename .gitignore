@@ -3,3 +3,4 @@ result/
 .codegraph/
 .opencode
 .claude/
+.env

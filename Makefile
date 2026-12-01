@@ -1,12 +1,15 @@
-# Detect current hostname automatically
-CURRENT_HOSTNAME := $(shell scutil --get ComputerName)
+# Machine to build for. Set HOST in a gitignored .env (e.g. `HOST=macbook`),
+# or override per-run with `make build HOST=...`. Falls back to LocalHostName,
+# which (unlike ComputerName) macOS doesn't suffix with " (2)" on name clashes.
+-include .env
+HOST ?= $(shell scutil --get LocalHostName)
 
 # Default target - builds for current machine
 build:
-	@echo "Building for current machine: $(CURRENT_HOSTNAME)"
-	nix build .#darwinConfigurations.$(CURRENT_HOSTNAME).system \
+	@echo "Building for: $(HOST)"
+	nix build .#darwinConfigurations.$(HOST).system \
 	   --extra-experimental-features 'nix-command flakes'
-	yes | sudo ./result/sw/bin/darwin-rebuild switch --flake .#$(CURRENT_HOSTNAME)
+	yes | sudo ./result/sw/bin/darwin-rebuild switch --flake .#$(HOST)
 	./scripts/brew_no_quarantine.sh
 
 upgrade:
