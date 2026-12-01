@@ -21,6 +21,8 @@ prefix = "ctrl+space"
 # switch workspace in one keystroke, no prefix
 next_workspace = "alt+down"
 previous_workspace = "alt+up"
+next_agent = "alt+shift+right"
+previous_agent = "alt+shift+left"
 
 # Claude sets the terminal title to the session name (/rename shows instantly).
 # Row 2 reads `idle · <session name>` instead of `claude`.
