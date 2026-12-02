@@ -45,6 +45,15 @@
     source = ./herdr.toml;
   };
 
+  # Claude detection manifest + a rule keeping the pane "working" while
+  # background shells/agents run. A local override shadows herdr's remote
+  # manifest updates for claude, so re-sync from
+  # ~/.local/state/herdr/agent-detection/remote/claude.toml when it bumps.
+  home.file.".config/herdr/agent-detection/claude.toml" = {
+    force = true; # replace the hand-copied test file
+    source = ./herdr-claude.toml;
+  };
+
   home.file.".config/helix/config.toml" = {
     force = true; # overwrite existing file
     source = ./helix.toml;
