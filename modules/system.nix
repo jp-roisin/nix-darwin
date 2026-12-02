@@ -3,7 +3,16 @@
   username,
   hop,
   ...
-}: {
+}: let
+  # Tiny appearance-change listener for the theme-sync agent (scripts/theme-watch.swift).
+  themeWatch = pkgs.swiftPackages.stdenv.mkDerivation {
+    name = "theme-watch";
+    dontUnpack = true;
+    nativeBuildInputs = [pkgs.swift];
+    buildPhase = "swiftc -O ${../scripts/theme-watch.swift} -o theme-watch";
+    installPhase = "install -Dm755 theme-watch $out/bin/theme-watch";
+  };
+in {
   system = {
     primaryUser = username;
     stateVersion = 6;
@@ -232,7 +241,7 @@
     # hop launcher (⌘Space), from the `hop` flake input
     hop = {
       serviceConfig = {
-        ProgramArguments = [ "${hop.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/hop" ];
+        ProgramArguments = ["${hop.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/hop"];
         RunAtLoad = true;
         KeepAlive = true;
         StandardOutPath = "/tmp/hop.log";
@@ -240,19 +249,19 @@
       };
     };
 
-    # Theme sync — launchd runs this whenever the global prefs plist changes
-    # (appearance toggles rewrite it). The switchers are idempotent, so the
-    # extra runs from unrelated pref changes are no-ops. Runs once and exits;
-    # no polling daemon.
+    # Theme sync — theme-watch reruns the switchers the moment macOS flips
+    # dark/light (and once at login). The switchers are idempotent; they run
+    # in parallel so sketchybar doesn't wait on alacritty's herdr sleep.
     theme-sync = {
       serviceConfig = {
         ProgramArguments = [
+          "${themeWatch}/bin/theme-watch"
           "/bin/bash"
           "-c"
-          "/etc/nix-darwin/scripts/alacritty_theme_switcher.sh; /etc/nix-darwin/scripts/sketchybar_theme_switcher.sh; /etc/nix-darwin/scripts/helix_theme_switcher.sh"
+          "/etc/nix-darwin/scripts/alacritty_theme_switcher.sh & /etc/nix-darwin/scripts/sketchybar_theme_switcher.sh & /etc/nix-darwin/scripts/helix_theme_switcher.sh & wait"
         ];
-        WatchPaths = [ "/Users/${username}/Library/Preferences/.GlobalPreferences.plist" ];
         RunAtLoad = true;
+        KeepAlive = true;
         StandardOutPath = "/tmp/theme-sync.log";
         StandardErrorPath = "/tmp/theme-sync.err.log";
       };
