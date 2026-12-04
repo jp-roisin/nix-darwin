@@ -30,6 +30,7 @@
 
     # coding agent (pinned by the flake lock; `make upgrade` bumps it)
     claude-code
+    bun # runtime for the claude discord channel plugin
 
     # expo tooling
     eas-cli
