@@ -8,7 +8,9 @@ true-color = true
 
 auto-format = true
 
-end-of-line-diagnostics = "hint"
+default-yank-register = "+"
+
+end-of-line-diagnostics = "error"
 
 [editor.inline-diagnostics]
 cursor-line = "hint"
