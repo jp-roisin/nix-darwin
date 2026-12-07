@@ -67,6 +67,7 @@
     '';
     # oh-my-zsh plugin aliases: git/docker from nu_scripts, the rest ported by hand
     extraConfig = ''
+      $env.config.show_banner = false
       # nu highlights natively; make it flag unknown commands like zsh-syntax-highlighting (green found, red not)
       $env.config.highlight_resolved_externals = true
       $env.config.color_config.shape_external = "red"
