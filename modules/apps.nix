@@ -114,6 +114,7 @@
       "genymotion"
       "claude"
       "herdr-app"
+      "ladybird"
 
       # "microsoft-teams"
       # "raspberry-pi-imager"
