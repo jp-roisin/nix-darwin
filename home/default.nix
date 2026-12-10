@@ -40,6 +40,24 @@
     '';
   };
 
+  # Dwindle layout: from the 3rd window on, the new window shares the
+  # previously focused window's slot, split in the opposite direction
+  # (left | right, then right top / bottom, then bottom left / right, ...).
+  # join-with always creates the new container with the opposite orientation.
+  home.file.".config/aerospace/dwindle.sh" = {
+    force = true;
+    executable = true;
+    text = ''
+      #!/bin/sh
+      set -- $(aerospace list-windows --all --format '%{window-id} %{workspace} %{window-layout}' | sort -n | tail -1)
+      [ "$(aerospace list-windows --workspace "$2" --count)" -gt 2 ] || exit 0
+      case "$3" in
+        h_tiles) aerospace join-with --window-id "$1" left ;;
+        v_tiles) aerospace join-with --window-id "$1" up ;;
+      esac
+    '';
+  };
+
   home.file.".config/herdr/config.toml" = {
     force = true; # overwrite existing file
     source = ./herdr.toml;
