@@ -109,7 +109,6 @@
       "docker-desktop"
       "datagrip"
       "redis-insight"
-      "zed"
       "onlyoffice"
       "genymotion"
       "claude"
