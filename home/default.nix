@@ -27,23 +27,6 @@
       else builtins.readFile ./aerospace.toml;
   };
 
-  # Sends new windows of custom Chromium builds to workspace 5 (see
-  # on-window-detected in aerospace.toml). The newest window id is the
-  # window that triggered the rule. Other Chromium windows get the dwindle
-  # layout, since this rule stops the catch-all callback.
-  home.file.".config/aerospace/chromium-builds.sh" = {
-    force = true;
-    executable = true;
-    text = ''
-      #!/bin/sh
-      set -- $(aerospace list-windows --all --format '%{window-id} %{app-bundle-id}' | sort -n | tail -1)
-      case "$2" in
-        org.chromium.Chromium-*) aerospace move-node-to-workspace --window-id "$1" 5 ;;
-        *) exec ~/.config/aerospace/dwindle.sh ;;
-      esac
-    '';
-  };
-
   # Dwindle layout: from the 3rd window on, the new window shares the
   # previously focused window's slot, split in the opposite direction
   # (left | right, then right top / bottom, then bottom left / right, ...).

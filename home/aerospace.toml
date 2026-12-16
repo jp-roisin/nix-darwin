@@ -118,13 +118,6 @@ outer.top = [
     run = ["layout tiling"]
     check-further-callbacks = true
 
-# Custom Chromium builds (~/Desktop/Chromium-NNN.app) each get their own
-# bundle id (org.chromium.Chromium-NNN) and if.app-id has no regex, so the
-# script matches them. All builds report the app name "Chromium".
-[[on-window-detected]]
-    if.app-name-regex-substring = '^Chromium$'
-    run = ['exec-and-forget ~/.config/aerospace/chromium-builds.sh']
-
 # Catch-all, keep last: only the first matching callback runs unless it sets
 # check-further-callbacks. Accordion/floating windows are left alone.
 [[on-window-detected]]
