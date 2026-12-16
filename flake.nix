@@ -37,6 +37,12 @@
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
 
+    # rust-overlay — up-to-date Rust toolchains (nixpkgs lags behind stable)
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+
     # pi — coding agent (no official flake; community-maintained)
     pi = {
       url = "github:lukasl-dev/pi.nix";
@@ -76,6 +82,7 @@
               ./modules/system.nix
               ./modules/apps.nix
               ./modules/host-users.nix
+              { nixpkgs.overlays = [ inputs.rust-overlay.overlays.default ]; }
 
               # home manager
               home-manager.darwinModules.home-manager

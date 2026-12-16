@@ -35,12 +35,14 @@
     # expo tooling
     eas-cli
 
-    # rust toolchain
-    rustc
-    cargo
-    clippy
-    rustfmt
-    rust-analyzer
+    # rust toolchain (latest stable via rust-overlay; `nix flake update rust-overlay` bumps it)
+    # default profile = rustc, cargo, clippy, rustfmt, rust-std, rust-docs
+    (rust-bin.stable.latest.default.override {
+      extensions = [
+        "rust-src"
+        "rust-analyzer"
+      ];
+    })
     diesel-cli
 
     # go toolchain

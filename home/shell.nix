@@ -21,8 +21,7 @@
 
     initContent = ''
       export DEFAULT_USER="${username}"
-      export PATH="$PATH:$HOME/.local/bin:$HOME/go/bin"
-      [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+      export PATH="$PATH:$HOME/.local/bin:$HOME/go/bin:$HOME/.cargo/bin"
       eval "$(mise activate zsh)"
       export PATH="/usr/local/texlive/2025/bin/universal-darwin:$PATH"
       export PATH="/Library/TeX/texbin:$PATH"
@@ -55,11 +54,10 @@
           ($env.HOME | path join bin)
           /Library/TeX/texbin
           /usr/local/texlive/2025/bin/universal-darwin
-          ($env.HOME | path join .cargo/bin)
           /opt/homebrew/bin
           /opt/homebrew/sbin
         ]
-        | append [ ($env.HOME | path join .local/bin) ($env.HOME | path join go/bin) ]
+        | append [ ($env.HOME | path join .local/bin) ($env.HOME | path join go/bin) ($env.HOME | path join .cargo/bin) ]
         | uniq)
       let autoload = ($nu.data-dir | path join vendor/autoload)
       mkdir $autoload
