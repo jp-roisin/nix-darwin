@@ -1,0 +1,81 @@
+/* Ayu Mirage - palette from alacritty ayu_mirage.toml / home/sketchybar.nix.
+   Vars are set on body and .dark-theme too: Logseq's accent-color rules
+   define --lx-* there, which would otherwise win by inheritance. */
+html[data-theme],
+html[data-theme] body,
+html[data-theme] .dark-theme,
+html[data-theme] .light-theme {
+  --lx-gray-01: #1f2430;
+  --lx-gray-02: #242934;
+  --lx-gray-03: #2b303a;
+  --lx-gray-04: #323640;
+  --lx-gray-05: #393d46;
+  --lx-gray-06: #41464e;
+  --lx-gray-07: #4d5158;
+  --lx-gray-08: #5f6268;
+  --lx-gray-09: #75787b;
+  --lx-gray-10: #838587;
+  --lx-gray-11: #9b9d9c;
+  --lx-gray-12: #cbccc6;
+
+  /* blue */
+  --lx-accent-01: #212835;
+  --lx-accent-02: #242e3c;
+  --lx-accent-03: #273644;
+  --lx-accent-04: #2b3f4e;
+  --lx-accent-05: #2f495a;
+  --lx-accent-06: #345567;
+  --lx-accent-07: #3c677b;
+  --lx-accent-08: #467d94;
+  --lx-accent-09: #60b8d6;
+  --lx-accent-10: #70bbd4;
+  --lx-accent-11: #60b8d6;
+  --lx-accent-12: #a0c4cc;
+
+  --ls-primary-background-color: #1f2430;
+  --ls-secondary-background-color: #242934;
+  --ls-tertiary-background-color: #2b303a;
+  --ls-quaternary-background-color: #393d46;
+  --ls-primary-text-color: #cbccc6;
+  --ls-secondary-text-color: #9b9d9c;
+  --ls-title-text-color: #cbccc6;
+  --ls-border-color: #323640;
+  --ls-secondary-border-color: #41464e;
+  --ls-guideline-color: #393d46;
+  --ls-selection-background-color: #33415e;
+  --ls-block-highlight-color: #33415e;
+  --ls-link-text-color: #60b8d6;
+  --ls-link-text-hover-color: #98e6ca;
+  --ls-link-ref-text-color: #60b8d6;
+  --ls-link-ref-text-hover-color: #98e6ca;
+  --ls-block-ref-link-text-color: #fdcc60;
+  --ls-tag-text-color: #fdcc60;
+  --ls-page-inline-code-color: #53bf97;
+  --ls-page-inline-code-bg-color: #2b303a;
+  --ls-page-mark-color: #1f2430;
+  --ls-page-mark-bg-color: #fdcc60;
+  --ls-page-blockquote-border-color: #fdcc60;
+  --ls-page-checkbox-color: #60b8d6;
+  --ls-cloze-text-color: #f08778;
+  --ls-active-primary-color: #fdcc60;
+  --ls-block-bullet-color: #5f6268;
+
+  /* shadcn components (dialogs, popovers, menus) take HSL triples */
+  --background: 222 21.5% 15.5%;
+  --foreground: 70 5.6% 78.8%;
+  --card: 222 21.5% 15.5%;
+  --card-foreground: 70 5.6% 78.8%;
+  --popover: 221 18.2% 17.3%;
+  --popover-foreground: 70 5.6% 78.8%;
+  --secondary: 220 14.9% 19.8%;
+  --secondary-foreground: 70 5.6% 78.8%;
+  --muted: 220 14.9% 19.8%;
+  --muted-foreground: 150 1.0% 61.2%;
+  --border: 222 10.2% 24.9%;
+  --input: 222 10.2% 24.9%;
+  --ring: 195 59.0% 60.8%;
+}
+
+html[data-theme] {
+  background-color: #1f2430;
+}

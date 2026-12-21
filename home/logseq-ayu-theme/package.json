@@ -1,0 +1,13 @@
+{
+  "name": "logseq-ayu-theme",
+  "version": "0.1.0",
+  "description": "Ayu Light / Ayu Mirage, same palette as alacritty and sketchybar.",
+  "logseq": {
+    "id": "logseq-ayu-theme",
+    "title": "Ayu",
+    "themes": [
+      { "name": "Ayu Light", "url": "./ayu-light.css", "mode": "light" },
+      { "name": "Ayu Mirage", "url": "./ayu-mirage.css", "mode": "dark" }
+    ]
+  }
+}
