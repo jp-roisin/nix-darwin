@@ -29,6 +29,8 @@
     glow # markdown previewer in terminal
 
     # coding agent (pinned by the flake lock; `make upgrade` bumps it)
+    # TODO: Opus 5.6 needs claude-code >= 2.1.354; `make upgrade` once nixpkgs-unstable has it (2.1.347 on 2026-12-22)
+    # Check: curl -sL https://raw.githubusercontent.com/NixOS/nixpkgs/nixpkgs-unstable/pkgs/by-name/cl/claude-code/manifest.zst.json | jq -r .version
     claude-code
     bun # runtime for the claude discord channel plugin
 
