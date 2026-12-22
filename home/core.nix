@@ -24,6 +24,7 @@
     tree
     fastfetch
     bat
+    chafa # print images in the terminal (`chafa -f kitty img.png` in ghostty)
 
     # productivity
     glow # markdown previewer in terminal
@@ -182,6 +183,47 @@
             mods = "Control";
             action = "SearchBackward";
           }
+        ];
+      };
+    };
+
+    # Mirrors the alacritty config above
+    ghostty = {
+      enable = true;
+      # The app comes from environment.systemPackages (ghostty-bin in modules/apps.nix);
+      # home-manager only writes ~/.config/ghostty/config.
+      package = null;
+      installBatSyntax = false;
+      settings = {
+        # Built-in themes; ghostty follows macOS appearance natively, so no
+        # switcher script is needed (unlike alacritty_theme_switcher.sh).
+        theme = "light:Ayu Light,dark:Ayu Mirage";
+        # Same nushell-via-login-zsh trick as alacritty
+        command = "/bin/zsh -l -c 'exec nu'";
+        window-width = 80;
+        window-height = 24;
+        window-padding-x = 12;
+        window-padding-y = 12;
+        window-padding-balance = false;
+        # Closest match to alacritty's "Buttonless" decorations
+        macos-titlebar-style = "hidden";
+        font-family = "JetBrainsMono Nerd Font";
+        font-size = 16;
+        cursor-style = "block";
+        cursor-style-blink = false;
+        # Keep the block cursor at the prompt (shell integration switches it to a bar)
+        shell-integration-features = "no-cursor";
+        mouse-scroll-multiplier = 3;
+        # Quit the app like alacritty does, instead of the macOS default of staying open with no windows
+        quit-after-last-window-closed = true;
+        keybind = [
+          "ctrl+shift+v=paste_from_clipboard"
+          "ctrl+shift+c=copy_to_clipboard"
+          "ctrl+plus=increase_font_size:1"
+          "ctrl+minus=decrease_font_size:1"
+          "ctrl+equal=reset_font_size"
+          "ctrl+f=start_search"
+          "ctrl+b=start_search"
         ];
       };
     };

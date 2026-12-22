@@ -28,6 +28,7 @@
     herdr.packages.${pkgs.stdenv.hostPlatform.system}.default # terminal workspace manager
     openspec.packages.${pkgs.stdenv.hostPlatform.system}.default # spec-driven dev CLI
     pi.packages.${pkgs.stdenv.hostPlatform.system}.default # pi coding agent
+    ghostty-bin # terminal; `ghostty` doesn't build on darwin, -bin repackages the official .dmg
 
     # Migrated from homebrew
     autojump

@@ -126,5 +126,6 @@
     python = "python3";
     pip = "pip3";
     xx = "exit";
+    icat = "chafa -f kitty";
   };
 }
