@@ -118,6 +118,38 @@ outer.top = [
     run = ["layout tiling"]
     check-further-callbacks = true
 
+# Pin apps to workspaces; check-further-callbacks so dwindle still applies.
+[[on-window-detected]]
+    if.app-id = 'org.alacritty'
+    run = ['move-node-to-workspace 1']
+    check-further-callbacks = true
+
+# Name match also catches custom builds (org.chromium.Chromium-NNN).
+[[on-window-detected]]
+    if.app-name-regex-substring = '^Chromium$'
+    run = ['move-node-to-workspace 2']
+    check-further-callbacks = true
+
+[[on-window-detected]]
+    if.app-id = 'com.hnc.Discord'
+    run = ['move-node-to-workspace 3']
+    check-further-callbacks = true
+
+[[on-window-detected]]
+    if.app-id = 'net.waterfox.waterfox'
+    run = ['move-node-to-workspace 4']
+    check-further-callbacks = true
+
+[[on-window-detected]]
+    if.app-id = 'com.logseq.logseq'
+    run = ['move-node-to-workspace 5']
+    check-further-callbacks = true
+
+[[on-window-detected]]
+    if.app-id = 'net.whatsapp.WhatsApp'
+    run = ['move-node-to-workspace 5']
+    check-further-callbacks = true
+
 # Catch-all, keep last: only the first matching callback runs unless it sets
 # check-further-callbacks. Accordion/floating windows are left alone.
 [[on-window-detected]]
