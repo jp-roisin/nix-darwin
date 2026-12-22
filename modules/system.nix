@@ -54,6 +54,14 @@ in {
       # aerospace is launched via `open -a`; the agent exits 0 once the app is
       # up, so just (re)start it without expecting the agent to stay running.
       /bin/launchctl kickstart -k "gui/$uid/org.nixos.aerospace" 2>/dev/null || true
+
+      # Free ctrl+space for herdr's prefix: disable macOS "Select the previous
+      # input source" (symbolic hotkey 60). -dict-add touches only this entry;
+      # CustomUserPreferences would replace the whole AppleSymbolicHotKeys dict.
+      # activateSettings applies it without logging out.
+      /bin/launchctl asuser "$uid" sudo --user=${username} -- /usr/bin/defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys \
+        -dict-add 60 '<dict><key>enabled</key><false/><key>value</key><dict><key>type</key><string>standard</string><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>262144</integer></array></dict></dict>'
+      /bin/launchctl asuser "$uid" sudo --user=${username} -- /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null || true
     '';
 
     defaults = {
