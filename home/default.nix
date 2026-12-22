@@ -45,6 +45,9 @@
     '';
   };
 
+  # Silence the "Last login: ..." banner that login(1) prints in every ghostty pane
+  home.file.".hushlogin".text = "";
+
   home.file.".config/herdr/config.toml" = {
     force = true; # overwrite existing file
     source = ./herdr.toml;
