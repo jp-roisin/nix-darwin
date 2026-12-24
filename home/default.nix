@@ -58,6 +58,11 @@
     source = ./helix.toml;
   };
 
+  home.file.".config/helix/languages.toml" = {
+    force = true; # overwrite existing file
+    source = ./helix-languages.toml;
+  };
+
   # opencode config. Managed declaratively so `make build` always resets it to
   # this known-good version — opencode's own plugin/schema migrations otherwise
   # rewrite the file in place (leaving the .bak / .tui-migration.bak droppings).

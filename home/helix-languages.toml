@@ -1,0 +1,5 @@
+# Merged with helix's built-in languages.toml, only overrides listed keys.
+
+[[language]]
+name = "markdown"
+soft-wrap.enable = true
