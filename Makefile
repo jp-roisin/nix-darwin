@@ -13,5 +13,5 @@ build:
 	./scripts/brew_no_quarantine.sh
 
 upgrade:
-	@echo "Bumping nixpkgs-darwin (run 'make build' after to apply)"
-	nix flake lock --update-input nixpkgs-darwin
+	@echo "Bumping nixpkgs-darwin + home-manager (run 'make build' after to apply)"
+	nix flake update nixpkgs-darwin home-manager

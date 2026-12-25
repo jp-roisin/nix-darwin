@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, nixpkgs-lastgood, ... }:
 {
   home.sessionVariables.EDITOR = "nvim";
 
@@ -68,7 +68,7 @@
     gradle
 
     # moon monorepo tooling (moon delegates toolchain installs to proto, into ~/.proto)
-    moon
+    nixpkgs-lastgood.legacyPackages.${pkgs.stdenv.hostPlatform.system}.moon # pinned, see flake.nix
     proto
   ];
 

@@ -17,10 +17,16 @@
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
 
+    # Last unstable rev (2026-09-28) where these still build; the 2026-12-24 bump broke:
+    #   - zig_0_16 (herdr dep): bootstrap fails under newer clang (-Wincompatible-pointer-types)
+    #   - moon: vendored git-url-parse fails under newer rustc (E0038)
+    # Drop once both build on nixpkgs-darwin again.
+    nixpkgs-lastgood.url = "github:nixos/nixpkgs/f45c6f04c2f013f004bf94e284e95d72898d9393";
+
     # herdr — terminal workspace manager for AI coding agents
     herdr = {
       url = "github:ogulcancelik/herdr";
-      inputs.nixpkgs.follows = "nixpkgs-darwin";
+      inputs.nixpkgs.follows = "nixpkgs-lastgood";
     };
 
     # openspec — AI-native spec-driven development CLI

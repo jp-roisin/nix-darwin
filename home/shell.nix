@@ -46,6 +46,8 @@
   # trying out nushell: run `nu` from zsh (inherits PATH/env), zsh stays the login shell
   programs.nushell = {
     enable = true;
+    # env already inherited from the login zsh that launches nu; don't re-source session vars
+    loadSessionVariables = false;
     # mirrors the PATH/mise/homebrew setup that zsh does in initContent and oh-my-zsh's brew plugin
     extraEnv = ''
       $env.PATH = ($env.PATH | split row (char esep)
