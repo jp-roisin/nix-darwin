@@ -77,6 +77,7 @@
     taps = [
       "nikitabobko/tap"
       "modem-dev/tap"
+      "herrei/tap"
     ];
 
     # `brew install`
@@ -101,6 +102,7 @@
       "logseq"
       "signal"
       "nikitabobko/tap/aerospace"
+      "herrei/tap/localsr" # local photo/video upscaler
       "tailscale-app"
       "jellyfin-media-player"
       "discord"

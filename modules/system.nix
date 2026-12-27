@@ -21,7 +21,7 @@ in {
     # Trust Homebrew taps before homebrew activation runs (preActivation runs before the
     # homebrew bundle step in the activation ordering).
     activationScripts.preActivation.text = ''
-      for tap in nikitabobko/tap modem-dev/tap; do
+      for tap in nikitabobko/tap modem-dev/tap herrei/tap; do
         sudo -H -u ${username} /opt/homebrew/bin/brew trust "$tap" 2>/dev/null || true
       done
     '';
