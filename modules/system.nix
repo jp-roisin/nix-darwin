@@ -77,6 +77,7 @@ in {
         autohide-delay = 0.0;
         expose-animation-duration = 0.0;
         orientation = "bottom";
+        wvous-br-corner = 1; # disable bottom-right hot corner (macOS default: Quick Note)
       };
 
       # customize finder
